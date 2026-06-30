@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gove</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:95%;
+    max-width:1250px;
+    height:700px;
+
+    background:#1e1e22;
+
+    border:4px solid #b7ff00;
+    border-radius:90px;
+
+    position:relative;
+    overflow:hidden;
+}
+
+.header{
+    width:100%;
+    height:110px;
+
+    background:rgba(160,180,90,0.8);
+
+    border-bottom:4px solid #b7ff00;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo{
+    font-size:100px;
+    font-weight:bold;
+    color:#008000;
+}
+
+.logo span{
+    color:#b7ff00;
+}
+
+.download-btn{
+    position:absolute;
+
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+
+    padding:20px 50px;
+
+    font-size:32px;
+
+    color:#008000;
+    background:#1e1e22;
+
+    border:4px solid #008000;
+    border-radius:20px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.download-btn:hover{
+    background:#008000;
+    color:#fff;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">
+            Gove<span>◉</span>
+        </div>
+    </div>
+
+    <button class="download-btn" id="downloadBtn">
+        Скачать
+    </button>
+
+</div>
+
+<script>
+document.getElementById("downloadBtn").addEventListener("click", () => {
+
+    // Проверяет наличие gove.exe рядом с сайтом
+    const link = document.createElement("a");
+
+    link.href = "gove.exe"; // файл должен лежать рядом с index.html
+    link.download = "gove.exe";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+});
+</script>
+
+</body>
+</html>
